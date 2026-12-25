@@ -1,21 +1,15 @@
-# Credit default risk
+# Approve, review or reject?
 
-**Business question:** Which applications should be approved, reviewed or rejected?
+A default model on simulated loan applications, turned into a simple decision rule.
 
-**Tools:** Python, scikit-learn, XGBoost
+| Band | Share of applications | Default rate |
+|---|---|---|
+| Approve (score below 0.15) | 61% | 5.6% |
+| Review | 27% | 27% |
+| Reject (score above 0.5) | 12% | 95% |
 
-## Key findings
-- XGBoost test AUC 0.89 without using lender-assigned grade or interest rate.
-- Approving scores below 0.15 covers 61% of applications with 5.6% default.
-- Scores above 0.5 (12% of applications) default 95% of the time.
+XGBoost reached a test AUC of 0.89 without the lender's own grade or interest rate, which would give away the answer.
 
-## Recommendation
-Use a three-band policy: auto-approve, manual review, reject.
+The thresholds are illustrative. Real use would need cost-based cut-offs and a fairness review.
 
-## Limitations
-Simulated data; thresholds are illustrative and a real lender needs fairness and regulatory review.
-
-## How to run
-1. Download the data from [Kaggle](https://www.kaggle.com/datasets/laotse/credit-risk-dataset) into `data/`.
-2. `pip install pandas numpy matplotlib seaborn scikit-learn xgboost jupyter`
-3. Open `riesgo_credito.ipynb` and run all cells.
+Put the [Kaggle file](https://www.kaggle.com/datasets/laotse/credit-risk-dataset) in `data/` and run `riesgo_credito.ipynb` (pandas, scikit-learn, xgboost, seaborn).
